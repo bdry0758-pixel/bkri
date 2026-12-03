@@ -43,7 +43,7 @@ button.del{color:var(--danger);border-color:transparent;padding:4px 8px;font-siz
 .lock button.main{flex:none;width:100%}
 .sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent}
 .sw[aria-pressed="true"]{border-color:var(--ink)}
-input[type=text]{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
 .ttl{margin:0 0 6px;font-size:19px;font-weight:800;overflow-wrap:anywhere}
 select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .chip{border-radius:999px;padding:5px 14px;font-size:15px}
@@ -66,6 +66,7 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
 .tile small{font-size:13px;color:var(--mute);font-weight:400}
 .tile.on{border-color:var(--accent)}
 .tile[data-soon]{opacity:.65}
+.mnb{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.mnh{color:var(--mute);font-size:14px;margin:8px 0 4px}
 .cexp{direction:ltr;text-align:right;font-size:18px;color:var(--mute);min-height:24px;padding:0 6px}
 .cdisp{direction:ltr;text-align:right;font-size:30px;font-weight:800;padding:16px;border-radius:14px;background:var(--card);margin-bottom:12px;min-height:30px;overflow:hidden;white-space:nowrap}
 .cgrid{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -87,7 +88,7 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
   <div class="tiles">
     <button class="tile on" id="tNotes"><span>📝</span>مذكراتي<small>نصوص وصور</small></button>
     <button class="tile on" id="tCalc"><span>🧮</span>حاسبة<small>أرقام وحساب</small></button>
-    <button class="tile" data-soon="أموال"><span>💰</span>أموال<small>قريبًا</small></button>
+    <button class="tile on" id="tMoney"><span>💰</span>العملة الافتراضية<small>تدريب افتراضي</small></button>
     <button class="tile" data-soon="ملفات"><span>🗂️</span>ملفات<small>قريبًا</small></button>
     <button class="tile on" id="tDes"><span>🎨</span>تصميم<small>ألوان وشكل</small></button>
     <button class="tile on" id="tMsg"><span>💬</span>رسائل<small>رسائل جاهزة</small></button>
@@ -196,6 +197,26 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
 
 <div id="centerView" hidden>
 <button id="ctBack" style="margin-bottom:12px">🏠 الرئيسية</button>
+<section class="box" id="ctGate" hidden>
+  <p class="ttl" id="ctGateT">🔐 قفل المالك</p>
+  <p class="sub" id="ctGateD" style="margin:0 0 8px"></p>
+  <input id="ctG1" type="password" autocomplete="off" aria-label="رمز المالك">
+  <input id="ctG2" type="password" autocomplete="off" aria-label="تأكيد رمز المالك" hidden>
+  <div class="row"><button class="main" id="ctGateGo">متابعة</button></div>
+  <p class="st" id="ctGateM"></p>
+</section>
+<div id="ctBody" hidden>
+<section class="box">
+  <p class="ttl">👑 المالك</p>
+  <p class="st" id="ctOwn"></p>
+  <p class="sub" style="margin:0 0 6px">رمز المالك منفصل عن رمز التطبيق، ويحمي هذا المركز فقط.</p>
+  <div class="row"><button id="ctOwnChg">🔑 تغيير رمز المالك</button><button id="ctOwnLock">🔒 اقفل المركز الآن</button></div>
+  <div id="ctOwnBox" hidden>
+    <input id="ctO1" type="password" autocomplete="off" placeholder="الرمز الجديد (4 على الأقل)" aria-label="الرمز الجديد">
+    <div class="row"><button class="main" id="ctOwnSave">حفظ الرمز الجديد</button></div>
+  </div>
+  <p class="st" id="ctOwnM"></p>
+</section>
 <section class="box">
   <p class="ttl">🧭 BKRI SMART DEVELOPMENT CENTER</p>
   <p class="sub" style="margin:0">مركز التحكم والتطوير. الإصدار 0.1 (المرحلة الأولى).</p>
@@ -229,6 +250,7 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
   <div id="ctSec"></div>
   <div class="row"><button class="main" id="ctSecRun">🔄 أعد الفحص</button></div>
 </section>
+</div>
 </div>
 
 <div id="devView" hidden>
@@ -272,6 +294,69 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
   <div class="row" id="dsCols"></div>
   <p class="msg" id="dsName" role="status" style="color:var(--accent)"></p>
 </section>
+</div>
+
+<div id="moneyView" hidden>
+<button id="mnBack" style="margin-bottom:12px">🏠 الرئيسية</button>
+<section class="box">
+  <h2 class="ttl">💰 العملة الافتراضية</h2>
+  <p style="margin:0;color:var(--mute)">محفظة تدريب افتراضية. الذهب والدولار والجنيه هنا للتدريب فقط، وليست ذهباً أو مالاً حقيقياً.</p>
+</section>
+<div id="mnAuth">
+<section class="box" id="mnSign">
+  <h2 class="ttl">إنشاء حساب افتراضي</h2>
+  <div class="mnh">الاسم</div>
+  <input type="text" id="mnAN" maxlength="20" placeholder="اسمك">
+  <div class="mnh">رقم سري من 4 أرقام</div>
+  <input type="password" inputmode="numeric" maxlength="4" id="mnP1">
+  <div class="mnh">أعد كتابة الرقم السري</div>
+  <input type="password" inputmode="numeric" maxlength="4" id="mnP2">
+  <div class="row"><button class="main" id="mnCreate">إنشاء الحساب</button></div>
+</section>
+<section class="box" id="mnLogin" hidden>
+  <h2 class="ttl" id="mnHi"></h2>
+  <div class="mnh">اكتب رقمك السري</div>
+  <input type="password" inputmode="numeric" maxlength="4" id="mnP3">
+  <div class="row"><button class="main" id="mnEnter">دخول</button></div>
+  <div class="row"><button class="del" id="mnDel">نسيت الرقم؟ حذف الحساب والمحفظة</button></div>
+</section>
+<p class="msg" id="mnAMsg"></p>
+</div>
+<div id="mnMain" hidden>
+<div class="row" style="justify-content:space-between;align-items:center"><strong id="mnWho"></strong><button id="mnOut">خروج</button></div>
+<section class="box">
+  <h2 class="ttl">الأسعار (تكتبها أنت)</h2>
+  <div class="mnh">سعر جرام الذهب عيار 24 بالدولار</div>
+  <input type="text" inputmode="decimal" id="mnG" placeholder="مثال: 75">
+  <div class="mnh">سعر الدولار الواحد بالجنيه السوداني</div>
+  <input type="text" inputmode="decimal" id="mnU" placeholder="مثال: 2500">
+  <div id="mnDer" class="mnh"></div>
+  <div class="row"><button class="main" id="mnSaveP">حفظ الأسعار</button></div>
+</section>
+<section class="box">
+  <h2 class="ttl">محفظتي</h2>
+  <div class="mnb"><span>🥇 ذهب (جرام)</span><strong id="mnAu"></strong></div>
+  <div class="mnb"><span>💵 دولار</span><strong id="mnUsd"></strong></div>
+  <div class="mnb"><span>🇸🇩 جنيه سوداني</span><strong id="mnSdg"></strong></div>
+  <div class="mnh">قيمة المحفظة كلها بـ:</div>
+  <div class="row" id="mnViews"><button class="chip" data-v="usd">دولار</button><button class="chip" data-v="sdg">جنيه</button><button class="chip" data-v="all">الكل</button></div>
+  <div id="mnTot" style="margin-top:10px;font-weight:800"></div>
+</section>
+<section class="box">
+  <h2 class="ttl">تحويل بين العملات</h2>
+  <select id="mnFrom"><option value="au">من: ذهب (جرام)</option><option value="usd">من: دولار</option><option value="sdg">من: جنيه</option></select>
+  <select id="mnTo"><option value="usd">إلى: دولار</option><option value="au">إلى: ذهب (جرام)</option><option value="sdg">إلى: جنيه</option></select>
+  <input type="text" inputmode="decimal" id="mnAmt" placeholder="الكمية" style="margin-top:8px">
+  <div id="mnPrev" class="mnh"></div>
+  <div class="row"><button class="main" id="mnGo">تنفيذ التحويل</button></div>
+  <p class="msg" id="mnMsg"></p>
+</section>
+<section class="box">
+  <h2 class="ttl">آخر العمليات</h2>
+  <div id="mnHist"></div>
+  <div class="row"><button class="del" id="mnReset">إعادة ضبط المحفظة</button></div>
+</section>
+</div>
 </div>
 
 <div id="calcView" hidden>
@@ -513,7 +598,7 @@ function H(s){var t="bkri:"+s;
   var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0}return Promise.resolve("s"+h)}
 function start(){if(started)return;started=true;openDB().then(refresh)}
 function syncUI(){var on=!!ls(KEY);$("rmpin").hidden=!on;$("lockNow").hidden=!on;$("setpin").textContent=on?"تغيير كلمة المرور":"حفظ كلمة المرور"}
-function showLock(){go("home");CK=null;items=[];started=false;$("list").textContent="";$("chips").textContent="";$("lp").value="";$("lmsg").textContent="";$("lock").hidden=false;setTimeout(function(){$("lp").focus()},50)}
+function showLock(){go("home");ctUnlocked=false;CK=null;items=[];started=false;$("list").textContent="";$("chips").textContent="";$("lp").value="";$("lmsg").textContent="";$("lock").hidden=false;setTimeout(function(){$("lp").focus()},50)}
 $("gear").onclick=function(){var p=$("set");p.hidden=!p.hidden;$("smsg").textContent="";syncUI()};
 $("setpin").onclick=function(){var v=$("np").value;
   if(v.length<4){$("smsg").textContent="اكتب 4 أحرف أو أرقام على الأقل.";return}
@@ -630,11 +715,56 @@ $("rf").onchange=function(){var inp=this,f=inp.files&&inp.files[0];if(!f)return;
     return add.reduce(function(p,x){return p.then(function(){return sealItem({title:x.title||"",cat:x.cat||"",text:x.text||"",img:x.img||null,ts:x.ts}).then(put)})},Promise.resolve()).then(function(){msg("bmsg","تم استرجاع "+add.length+" عنصر ✅",1);refresh()})
   }).catch(function(e){msg("bmsg",e&&e.need?"هذا الملف مشفّر. اكتب كلمة مرور النسخة في الخانة ثم اختر الملف مرة أخرى.":(e&&e.name==="OperationError")?"كلمة مرور النسخة خاطئة.":"هذا الملف ليس نسخة صحيحة من BKRI.")});
   inp.value=""};
-function go(v){$("home").hidden=v!=="home";$("notesView").hidden=v!=="notes";$("calcView").hidden=v!=="calc";$("msgView").hidden=v!=="msg";$("chatView").hidden=v!=="chat";$("accView").hidden=v!=="acc";$("devView").hidden=v!=="dev";$("centerView").hidden=v!=="center";$("desView").hidden=v!=="des";$("hmsg").textContent="";window.scrollTo(0,0)}
+function go(v){$("home").hidden=v!=="home";$("notesView").hidden=v!=="notes";$("calcView").hidden=v!=="calc";$("moneyView").hidden=v!=="money";$("msgView").hidden=v!=="msg";$("chatView").hidden=v!=="chat";$("accView").hidden=v!=="acc";$("devView").hidden=v!=="dev";$("centerView").hidden=v!=="center";$("desView").hidden=v!=="des";$("hmsg").textContent="";window.scrollTo(0,0)}
 $("tNotes").onclick=function(){go("notes")};
 $("homeBtn").onclick=function(){go("home")};
 $("tCalc").onclick=function(){go("calc")};
 $("cBack").onclick=function(){go("home")};
+(function(){var K="bkri_mny",V="all",N={au:"ذهب",usd:"دولار",sdg:"جنيه"};
+function load(){var d=null;try{d=JSON.parse(ls(K)||"null")}catch(e){}if(!d||typeof d!=="object")d={};d.p=d.p||{g:0,u:0};d.b=d.b||{au:10,usd:1000,sdg:0};d.h=Array.isArray(d.h)?d.h:[];return d}
+function save(d){ls(K,JSON.stringify(d))}
+function num(s){var n=parseFloat(String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,".").replace(/[,،٬\s]/g,""));return isFinite(n)&&n>0?n:0}
+function rate(d,c){if(c==="usd")return 1;if(c==="au")return d.p.g;return d.p.u>0?1/d.p.u:0}
+function f(n,c){return n.toLocaleString("en-US",{maximumFractionDigits:c==="au"?3:2})}
+function say(t,ok){var m=$("mnMsg");m.textContent=t;m.style.color=ok?"var(--ink)":""}
+function prev(){var d=load(),a=num($("mnAmt").value),x=$("mnFrom").value,y=$("mnTo").value,rf=rate(d,x),rt=rate(d,y);$("mnPrev").textContent=a>0&&rf>0&&rt>0&&x!==y?"ستحصل تقريبًا على: "+f(a*rf/rt,y)+" "+N[y]:""}
+function draw(){var d=load();$("mnG").value=d.p.g||"";$("mnU").value=d.p.u||"";
+$("mnDer").textContent=d.p.g>0&&d.p.u>0?"جرام الذهب = "+f(d.p.g*d.p.u,"sdg")+" جنيه":"";
+$("mnAu").textContent=f(d.b.au,"au");$("mnUsd").textContent=f(d.b.usd,"usd");$("mnSdg").textContent=f(d.b.sdg,"sdg");
+var t=0,ok=d.p.g>0;t=d.b.au*d.p.g+d.b.usd+(d.p.u>0?d.b.sdg/d.p.u:0);
+var o=[];if(!ok||!(d.p.u>0))o=["أدخل سعر الذهب وسعر الدولار ليظهر التقييم."];else{if(V!=="sdg")o.push(f(t,"usd")+" دولار");if(V!=="usd")o.push(f(t*d.p.u,"sdg")+" جنيه")}
+$("mnTot").textContent=o.join("  |  ");
+Array.prototype.forEach.call($("mnViews").children,function(b){b.setAttribute("aria-pressed",b.dataset.v===V?"true":"false")});
+var h=$("mnHist");h.textContent="";if(!d.h.length){var e=document.createElement("div");e.className="empty";e.textContent="لا توجد عمليات بعد.";h.appendChild(e)}
+d.h.slice(0,15).forEach(function(r){var l=document.createElement("div");l.className="mnb";l.style.fontSize="14px";var a=document.createElement("span");a.textContent=f(r.a,r.f)+" "+N[r.f]+" ← "+f(r.r,r.to)+" "+N[r.to];var b=document.createElement("span");b.style.color="var(--mute)";b.textContent=new Date(r.t).toLocaleDateString("en-GB");l.appendChild(a);l.appendChild(b);h.appendChild(l)});prev()}
+var AK="bkri_mny_acc",A=false;
+function acc(){try{var a=JSON.parse(ls(AK)||"null");return a&&a.n&&a.h?a:null}catch(e){return null}}
+function dg(v){return String(v).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632})}
+function hs(p){var q="bkri-mny:"+p;try{if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(q)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}catch(e){}var h=5381;for(var i=0;i<q.length;i++)h=((h<<5)+h+q.charCodeAt(i))|0;return Promise.resolve("d"+h)}
+function asay(t){$("mnAMsg").textContent=t}
+function auth(){var a=acc();["mnAN","mnP1","mnP2","mnP3"].forEach(function(i){$(i).value=""});asay("");$("mnMain").hidden=!A;$("mnAuth").hidden=A;if(A&&a){$("mnWho").textContent="👤 "+a.n;draw();return}A=false;$("mnMain").hidden=true;$("mnAuth").hidden=false;$("mnSign").hidden=!!a;$("mnLogin").hidden=!a;if(a)$("mnHi").textContent="مرحبًا "+a.n}
+$("mnCreate").onclick=function(){var n=$("mnAN").value.trim(),p=dg($("mnP1").value),q=dg($("mnP2").value);
+if(n.length<2){asay("اكتب اسمًا من حرفين على الأقل.");return}
+if(!/^\d{4}$/.test(p)){asay("الرقم السري يجب أن يكون 4 أرقام.");return}
+if(p!==q){asay("الرقمان غير متطابقين.");return}
+hs(p).then(function(h){ls(AK,JSON.stringify({n:n,h:h}));A=true;auth()})};
+$("mnEnter").onclick=function(){var a=acc(),p=dg($("mnP3").value);if(!a)return auth();hs(p).then(function(h){if(h===a.h){A=true;auth()}else{asay("الرقم السري غير صحيح.");$("mnP3").value=""}})};
+$("mnOut").onclick=function(){A=false;auth()};
+var dd=0;$("mnDel").onclick=function(){if(!dd){dd=1;$("mnDel").textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(function(){dd=0;$("mnDel").textContent="نسيت الرقم؟ حذف الحساب والمحفظة"},4000);return}dd=0;ls(AK,null);ls(K,null);$("mnDel").textContent="نسيت الرقم؟ حذف الحساب والمحفظة";A=false;auth();asay("تم حذف الحساب. أنشئ حسابًا جديدًا.")};
+window.mnDraw=draw;
+$("tMoney").onclick=function(){A=false;go("money");auth()};
+$("mnBack").onclick=function(){A=false;go("home")};
+$("mnSaveP").onclick=function(){var d=load();d.p.g=num($("mnG").value);d.p.u=num($("mnU").value);save(d);draw();say("تم حفظ الأسعار ✅",1)};
+Array.prototype.forEach.call($("mnViews").children,function(b){b.onclick=function(){V=b.dataset.v;draw()}});
+["mnAmt","mnFrom","mnTo"].forEach(function(i){$(i).oninput=prev;$(i).onchange=prev});
+$("mnGo").onclick=function(){var d=load(),x=$("mnFrom").value,y=$("mnTo").value,a=num($("mnAmt").value);
+if(x===y){say("اختر عملتين مختلفتين.");return}
+if(!(a>0)){say("اكتب كمية أكبر من صفر.");return}
+var rf=rate(d,x),rt=rate(d,y);
+if(!(rf>0&&rt>0)){say("أدخل الأسعار أولًا ثم اضغط «حفظ الأسعار».");return}
+if(a>d.b[x]+1e-9){say("رصيدك لا يكفي. المتاح: "+f(d.b[x],x)+" "+N[x]);return}
+var r=a*rf/rt;d.b[x]=Math.max(0,d.b[x]-a);d.b[y]+=r;d.h.unshift({t:Date.now(),f:x,a:a,to:y,r:r});d.h=d.h.slice(0,30);save(d);$("mnAmt").value="";draw();say("تم التحويل ✅",1)};
+var rs=0;$("mnReset").onclick=function(){if(!rs){rs=1;$("mnReset").textContent="اضغط مرة أخرى للتأكيد";setTimeout(function(){rs=0;$("mnReset").textContent="إعادة ضبط المحفظة"},4000);return}rs=0;ls(K,null);$("mnReset").textContent="إعادة ضبط المحفظة";draw();say("تمت إعادة ضبط المحفظة.",1)}})();
 (function(){var cur="0",prev=null,op=null,fresh=false;
 var ps="",ex="";
 function sym(o){return o==="-"?"−":o}
@@ -722,11 +852,12 @@ function drawDes(){
 $("tDes").onclick=function(){go("des");drawDes()};
 $("dsBack").onclick=function(){go("home")};
 Array.prototype.forEach.call(document.querySelectorAll(".tile[data-soon]"),function(b){b.onclick=function(){$("hmsg").textContent="قسم «"+b.dataset.soon+"» سنبنيه في خطوة قادمة."}});
-$("tCenter").onclick=function(){go("center");drawMods();drawLog();drawSec();$("ctPin").textContent=ls(KEY)?"✅ محمي بقفل التطبيق (PIN)":"⚠️ لم تضع PIN بعد. أي شخص يفتح تطبيقك يستطيع دخول المركز. ضع PIN من ⚙️ الإعدادات."};
+$("tCenter").onclick=function(){go("center");ctOpen();drawMods();drawLog();drawSec();$("ctPin").textContent=ls(KEY)?"✅ محمي بقفل التطبيق (PIN)":"⚠️ لم تضع PIN بعد. أي شخص يفتح تطبيقك يستطيع دخول المركز. ضع PIN من ⚙️ الإعدادات."};
 $("ctBack").onclick=function(){go("home")};
 var MODS=[
 {id:"tNotes",n:"📝 مذكراتي",d:"حفظ النصوص والصور",p:"يقرأ ويكتب مذكراتك المحفوظة"},
 {id:"tCalc",n:"🧮 حاسبة",d:"أرقام وحساب",p:"لا يصل لأي بيانات"},
+{id:"tMoney",n:"💰 العملة الافتراضية",d:"محفظة تدريب افتراضية",p:"يحفظ محفظتك التدريبية على الهاتف فقط"},
 {id:"tDes",n:"🎨 تصميم",d:"ألوان وشكل التطبيق",p:"يغيّر المظهر فقط"},
 {id:"tMsg",n:"💬 رسائل",d:"رسائل جاهزة",p:"يحفظ رسائلك الجاهزة"},
 {id:"tChat",n:"📡 الدردشة والاتصال",d:"صفحة حالة (قيد التجهيز)",p:"لا يصل لأي بيانات"},
@@ -779,6 +910,25 @@ function drawSec(){
  row("📡","لا يرسل التطبيق مذكراتك أو صورك أو ملفك لأي جهة، ولا توجد أدوات مراقبة خفية. الاتصال الوحيد بالإنترنت هو تحميل خط الكتابة من Google Fonts، وبه يعرف Google أنك فتحت الصفحة.");
  row("📤","المشاركة والنسخ لا يحدثان إلا عندما تضغط أنت زر المشاركة.")}
 $("ctSecRun").onclick=drawSec;
+
+var ctUnlocked=false,OWN="bkri_owner";
+function ctOpen(){var has=!!ls(OWN);
+  $("ctBody").hidden=!ctUnlocked;$("ctGate").hidden=ctUnlocked;$("ctOwnBox").hidden=true;$("ctOwnM").textContent="";
+  if(ctUnlocked){$("ctOwn").textContent="✅ رمز المالك مفعّل";return}
+  $("ctGateM").textContent="";$("ctG1").value="";$("ctG2").value="";
+  if(has){$("ctGateT").textContent="🔐 قفل المالك";$("ctGateD").textContent="اكتب رمز المالك لفتح مركز التطوير.";$("ctG1").placeholder="رمز المالك";$("ctG2").hidden=true;$("ctGateGo").textContent="فتح"}
+  else{$("ctGateT").textContent="👑 أنشئ رمز المالك";$("ctGateD").textContent="هذه أول مرة. اختر رمزاً خاصاً بك (4 أحرف أو أرقام على الأقل) غير رمز التطبيق، واحفظه جيداً. إذا نسيته يمكن إعادة ضبطه بمسح بيانات التطبيق فقط.";$("ctG1").placeholder="رمز المالك الجديد";$("ctG2").placeholder="أعد كتابة الرمز";$("ctG2").hidden=false;$("ctGateGo").textContent="حفظ وفتح"}}
+$("ctGateGo").onclick=function(){var m=$("ctGateM"),v=$("ctG1").value;
+  if(ls(OWN)){H("owner:"+v).then(function(h){if(h===ls(OWN)){ctUnlocked=true;m.textContent="";addLog("دخول المالك لمركز التطوير");ctOpen();drawMods();drawLog();drawSec()}else{m.textContent="الرمز غير صحيح."}});return}
+  if(v.length<4){m.textContent="اكتب 4 أحرف أو أرقام على الأقل.";return}
+  if(v!==$("ctG2").value){m.textContent="الرمزان غير متطابقين.";return}
+  H("owner:"+v).then(function(h){ls(OWN,h);ctUnlocked=true;addLog("تم إنشاء رمز المالك");ctOpen();drawMods();drawLog();drawSec()})};
+$("ctOwnLock").onclick=function(){ctUnlocked=false;ctOpen()};
+$("ctOwnChg").onclick=function(){$("ctOwnBox").hidden=!$("ctOwnBox").hidden;$("ctO1").value="";$("ctOwnM").textContent=""};
+$("ctOwnSave").onclick=function(){var v=$("ctO1").value,m=$("ctOwnM");
+  if(v.length<4){m.textContent="اكتب 4 أحرف أو أرقام على الأقل.";return}
+  H("owner:"+v).then(function(h){ls(OWN,h);$("ctO1").value="";$("ctOwnBox").hidden=true;m.style.color="var(--accent)";m.textContent="تم تغيير رمز المالك ✅";addLog("تم تغيير رمز المالك")})};
+$("ctBack").onclick=function(){ctUnlocked=false;go("home")};
 applyMods();
 
 if(ls(KEY)){showLock()}else{start()}
